@@ -1,0 +1,38 @@
+{
+  "simplebaseline_resnet50": {
+    "repository": "https://github.com/microsoft/human-pose-estimation.pytorch",
+    "commit": "49f3f4458c9d5917c75c37a6db48c6a0d7cd89a1",
+    "paper": "https://arxiv.org/abs/1804.06208",
+    "config": "experiments/coco/resnet50/256x192_d256x3_adam_lr1e-3.yaml",
+    "implementation": "lib/models/pose_resnet.py",
+    "variant": "PyTorch stride in conv2; BN eps=1e-5 momentum=.1; 3x deconv256 kernel4",
+    "pretrain": "ImageNet-1K supervised torchvision V1",
+    "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth"
+  },
+  "vitpose_b": {
+    "repository": "https://github.com/ViTAE-Transformer/ViTPose",
+    "commit": "c050ed29112da7704797cc1a65af0234b525010d",
+    "paper": "https://arxiv.org/abs/2204.12484",
+    "config": "configs/body/2d_kpt_sview_rgb_img/topdown_heatmap/coco/ViTPose_base_coco_256x192.py",
+    "implementation": "mmpose/models/backbones/vit.py",
+    "variant": "ViT-B/16 768x12 heads12 MLP3072; classic 2x deconv256",
+    "pretrain": "MAE ImageNet-1K encoder",
+    "url": "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth"
+  },
+  "tokenpose_b": {
+    "repository": "https://github.com/leeyegy/TokenPose",
+    "commit": "ac939fa02289bfb23b73321213fd49d1cd292476",
+    "paper": "https://arxiv.org/abs/2104.03516",
+    "config": "experiments/coco/tokenpose/tokenpose_b_256_192_patch43_dim192_depth12_heads8.yaml",
+    "implementation": [
+      "lib/models/hr_base.py",
+      "lib/models/tokenpose_base.py",
+      "lib/models/pose_tokenpose_b.py"
+    ],
+    "variant": "HRNet-W32 stage3 final single-resolution fusion; H4 W3; dim192 depth12 heads8 ratio3 sine-full",
+    "pretrain": "HRNet-W32 ImageNet classification; filename prefix 36af842e is MD5",
+    "url": "https://github.com/HRNet/HRNet-Image-Classification"
+  },
+  "amp": "https://docs.pytorch.org/docs/2.14/notes/amp_examples.html",
+  "coco": "https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py"
+}

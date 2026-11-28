@@ -1,0 +1,18 @@
+{
+  "reason": "max_epochs",
+  "completed_epochs": 50,
+  "budget_epochs": 50,
+  "best_validation_AP": 0.6853833539122,
+  "early_stopping": {
+    "policy": {
+      "enabled": true,
+      "patience": 8,
+      "min_delta": 0.001,
+      "min_epochs": 15
+    },
+    "best_score": 0.6853833539122,
+    "bad_checks": 3,
+    "checks": 50,
+    "stopped": false
+  }
+}

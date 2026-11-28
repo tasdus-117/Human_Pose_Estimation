@@ -1,0 +1,44 @@
+[
+  {
+    "group": "trained",
+    "name": "simplebaseline_resnet50",
+    "path": "checkpoints/v4/20261126T155428_968133Z/simplebaseline_resnet50/best.pth",
+    "url": "https://github.com/tasdus-117/Human_Pose_Estimation/releases/download/v4-results/simplebaseline_resnet50_best_v4.pth",
+    "asset": "simplebaseline_resnet50_best_v4.pth",
+    "size": 408527899,
+    "sha256": "d5d0917b6fc988622af84c341a29b70fa77d42a71299c648396b1b497f30fcb3"
+  },
+  {
+    "group": "trained",
+    "name": "vitpose_b",
+    "path": "checkpoints/v4/20261126T155428_968133Z/vitpose_b/best.pth",
+    "url": "https://github.com/tasdus-117/Human_Pose_Estimation/releases/download/v4-results/vitpose_b_best_v4.pth",
+    "asset": "vitpose_b_best_v4.pth",
+    "size": 1080186119,
+    "sha256": "ec8d03dffb026d0b49cf2bd646d40d229a1fed6319f757ece9b174a673451a08"
+  },
+  {
+    "group": "backbone",
+    "name": "simplebaseline_resnet50",
+    "path": "checkpoints/backbones/simplebaseline_resnet50/resnet50-0676ba61.pth",
+    "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth",
+    "size": 102530333,
+    "sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a"
+  },
+  {
+    "group": "backbone",
+    "name": "vitpose_b",
+    "path": "checkpoints/backbones/vitpose_b/mae_pretrain_vit_base.pth",
+    "url": "https://dl.fbaipublicfiles.com/mae/pretrain/mae_pretrain_vit_base.pth",
+    "size": 343249461,
+    "sha256": "aec5f0b68e5f3193a00b07bc65a37440db549c15b36b8bea242606cc40c4bc5d"
+  },
+  {
+    "group": "backbone",
+    "name": "tokenpose_b",
+    "path": "checkpoints/backbones/tokenpose_b/hrnet_w32-36af842e.pth",
+    "url": "https://download.openmmlab.com/mmpose/pretrain_models/hrnet_w32-36af842e.pth",
+    "size": 132594821,
+    "sha256": "d6c378d1ce08a1d53da1abff673258b6df16d69883cdc3828df04377f76100d3"
+  }
+]

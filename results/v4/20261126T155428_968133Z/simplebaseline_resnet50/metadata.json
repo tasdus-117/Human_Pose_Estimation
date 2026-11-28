@@ -1,0 +1,1924 @@
+{
+  "identity": {
+    "model": "simplebaseline_resnet50",
+    "config": {
+      "batch_size": 8,
+      "accumulation": 4,
+      "epochs": 50,
+      "lr": 0.001,
+      "optimizer": "Adam",
+      "weight_decay": 0.0,
+      "milestones": [
+        90,
+        120
+      ],
+      "warmup_updates": 0,
+      "clip": null,
+      "amp": true,
+      "validation_interval": 1,
+      "scale_factor": 0.3,
+      "rotation": 40,
+      "sigma": 2,
+      "loss_factor": 0.5
+    },
+    "input_hw": [
+      256,
+      192
+    ],
+    "heatmap_hw": [
+      64,
+      48
+    ],
+    "manifests": {
+      "train2017": "a217e9d7fb30608c245aa1c79fda2df2c63873247826a23d0d0a9301634d85b4",
+      "val2017": "578382d75ec2bcde5759958f03a3e0c2a4bb286f3d0d200c390b9ba03df6a0c3"
+    },
+    "initialization": "backbone_pretrained",
+    "source": {
+      "repository": "https://github.com/microsoft/human-pose-estimation.pytorch",
+      "commit": "49f3f4458c9d5917c75c37a6db48c6a0d7cd89a1",
+      "paper": "https://arxiv.org/abs/1804.06208",
+      "config": "experiments/coco/resnet50/256x192_d256x3_adam_lr1e-3.yaml",
+      "implementation": "lib/models/pose_resnet.py",
+      "variant": "PyTorch stride in conv2; BN eps=1e-5 momentum=.1; 3x deconv256 kernel4",
+      "pretrain": "ImageNet-1K supervised torchvision V1",
+      "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth"
+    },
+    "seed": 117,
+    "protocol": {
+      "flip_test": true,
+      "oks_nms": 0.9,
+      "vis_threshold": 0.2
+    }
+  },
+  "environment": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "torch": "2.14.0+cu132",
+    "cuda": "13.2",
+    "packages": {
+      "numpy": "2.5.2",
+      "opencv-python": "5.0.0.93",
+      "pycocotools": "2.0.11",
+      "ultralytics": "8.4.183",
+      "nbformat": "5.11.1"
+    },
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "vram_gb": 15.9
+  },
+  "effective_batch": 32,
+  "initialization": {
+    "mode": "backbone_pretrained",
+    "path": "checkpoints/backbones/simplebaseline_resnet50/resnet50-0676ba61.pth",
+    "sha256": "0676ba61b6795bbe1773cffd859882e5e297624d384b6993f7c9e683e722fb8a",
+    "source": {
+      "repository": "https://github.com/microsoft/human-pose-estimation.pytorch",
+      "commit": "49f3f4458c9d5917c75c37a6db48c6a0d7cd89a1",
+      "paper": "https://arxiv.org/abs/1804.06208",
+      "config": "experiments/coco/resnet50/256x192_d256x3_adam_lr1e-3.yaml",
+      "implementation": "lib/models/pose_resnet.py",
+      "variant": "PyTorch stride in conv2; BN eps=1e-5 momentum=.1; 3x deconv256 kernel4",
+      "pretrain": "ImageNet-1K supervised torchvision V1",
+      "url": "https://download.pytorch.org/models/resnet50-0676ba61.pth"
+    },
+    "loaded": {
+      "conv1.weight": {
+        "target": "backbone.conv1.weight",
+        "shape": [
+          64,
+          3,
+          7,
+          7
+        ]
+      },
+      "bn1.running_mean": {
+        "target": "backbone.bn1.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "bn1.running_var": {
+        "target": "backbone.bn1.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "bn1.weight": {
+        "target": "backbone.bn1.weight",
+        "shape": [
+          64
+        ]
+      },
+      "bn1.bias": {
+        "target": "backbone.bn1.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.conv1.weight": {
+        "target": "backbone.layer1.0.conv1.weight",
+        "shape": [
+          64,
+          64,
+          1,
+          1
+        ]
+      },
+      "layer1.0.bn1.running_mean": {
+        "target": "backbone.layer1.0.bn1.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn1.running_var": {
+        "target": "backbone.layer1.0.bn1.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn1.weight": {
+        "target": "backbone.layer1.0.bn1.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn1.bias": {
+        "target": "backbone.layer1.0.bn1.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.conv2.weight": {
+        "target": "backbone.layer1.0.conv2.weight",
+        "shape": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      "layer1.0.bn2.running_mean": {
+        "target": "backbone.layer1.0.bn2.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn2.running_var": {
+        "target": "backbone.layer1.0.bn2.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn2.weight": {
+        "target": "backbone.layer1.0.bn2.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.bn2.bias": {
+        "target": "backbone.layer1.0.bn2.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.0.conv3.weight": {
+        "target": "backbone.layer1.0.conv3.weight",
+        "shape": [
+          256,
+          64,
+          1,
+          1
+        ]
+      },
+      "layer1.0.bn3.running_mean": {
+        "target": "backbone.layer1.0.bn3.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.bn3.running_var": {
+        "target": "backbone.layer1.0.bn3.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.bn3.weight": {
+        "target": "backbone.layer1.0.bn3.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.bn3.bias": {
+        "target": "backbone.layer1.0.bn3.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.downsample.0.weight": {
+        "target": "backbone.layer1.0.downsample.0.weight",
+        "shape": [
+          256,
+          64,
+          1,
+          1
+        ]
+      },
+      "layer1.0.downsample.1.running_mean": {
+        "target": "backbone.layer1.0.downsample.1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.downsample.1.running_var": {
+        "target": "backbone.layer1.0.downsample.1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.downsample.1.weight": {
+        "target": "backbone.layer1.0.downsample.1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.0.downsample.1.bias": {
+        "target": "backbone.layer1.0.downsample.1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.1.conv1.weight": {
+        "target": "backbone.layer1.1.conv1.weight",
+        "shape": [
+          64,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer1.1.bn1.running_mean": {
+        "target": "backbone.layer1.1.bn1.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn1.running_var": {
+        "target": "backbone.layer1.1.bn1.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn1.weight": {
+        "target": "backbone.layer1.1.bn1.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn1.bias": {
+        "target": "backbone.layer1.1.bn1.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.conv2.weight": {
+        "target": "backbone.layer1.1.conv2.weight",
+        "shape": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      "layer1.1.bn2.running_mean": {
+        "target": "backbone.layer1.1.bn2.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn2.running_var": {
+        "target": "backbone.layer1.1.bn2.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn2.weight": {
+        "target": "backbone.layer1.1.bn2.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.bn2.bias": {
+        "target": "backbone.layer1.1.bn2.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.1.conv3.weight": {
+        "target": "backbone.layer1.1.conv3.weight",
+        "shape": [
+          256,
+          64,
+          1,
+          1
+        ]
+      },
+      "layer1.1.bn3.running_mean": {
+        "target": "backbone.layer1.1.bn3.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.1.bn3.running_var": {
+        "target": "backbone.layer1.1.bn3.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.1.bn3.weight": {
+        "target": "backbone.layer1.1.bn3.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.1.bn3.bias": {
+        "target": "backbone.layer1.1.bn3.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.2.conv1.weight": {
+        "target": "backbone.layer1.2.conv1.weight",
+        "shape": [
+          64,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer1.2.bn1.running_mean": {
+        "target": "backbone.layer1.2.bn1.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn1.running_var": {
+        "target": "backbone.layer1.2.bn1.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn1.weight": {
+        "target": "backbone.layer1.2.bn1.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn1.bias": {
+        "target": "backbone.layer1.2.bn1.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.conv2.weight": {
+        "target": "backbone.layer1.2.conv2.weight",
+        "shape": [
+          64,
+          64,
+          3,
+          3
+        ]
+      },
+      "layer1.2.bn2.running_mean": {
+        "target": "backbone.layer1.2.bn2.running_mean",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn2.running_var": {
+        "target": "backbone.layer1.2.bn2.running_var",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn2.weight": {
+        "target": "backbone.layer1.2.bn2.weight",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.bn2.bias": {
+        "target": "backbone.layer1.2.bn2.bias",
+        "shape": [
+          64
+        ]
+      },
+      "layer1.2.conv3.weight": {
+        "target": "backbone.layer1.2.conv3.weight",
+        "shape": [
+          256,
+          64,
+          1,
+          1
+        ]
+      },
+      "layer1.2.bn3.running_mean": {
+        "target": "backbone.layer1.2.bn3.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.2.bn3.running_var": {
+        "target": "backbone.layer1.2.bn3.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.2.bn3.weight": {
+        "target": "backbone.layer1.2.bn3.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer1.2.bn3.bias": {
+        "target": "backbone.layer1.2.bn3.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer2.0.conv1.weight": {
+        "target": "backbone.layer2.0.conv1.weight",
+        "shape": [
+          128,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer2.0.bn1.running_mean": {
+        "target": "backbone.layer2.0.bn1.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn1.running_var": {
+        "target": "backbone.layer2.0.bn1.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn1.weight": {
+        "target": "backbone.layer2.0.bn1.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn1.bias": {
+        "target": "backbone.layer2.0.bn1.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.conv2.weight": {
+        "target": "backbone.layer2.0.conv2.weight",
+        "shape": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "layer2.0.bn2.running_mean": {
+        "target": "backbone.layer2.0.bn2.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn2.running_var": {
+        "target": "backbone.layer2.0.bn2.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn2.weight": {
+        "target": "backbone.layer2.0.bn2.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.bn2.bias": {
+        "target": "backbone.layer2.0.bn2.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.0.conv3.weight": {
+        "target": "backbone.layer2.0.conv3.weight",
+        "shape": [
+          512,
+          128,
+          1,
+          1
+        ]
+      },
+      "layer2.0.bn3.running_mean": {
+        "target": "backbone.layer2.0.bn3.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.bn3.running_var": {
+        "target": "backbone.layer2.0.bn3.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.bn3.weight": {
+        "target": "backbone.layer2.0.bn3.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.bn3.bias": {
+        "target": "backbone.layer2.0.bn3.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.downsample.0.weight": {
+        "target": "backbone.layer2.0.downsample.0.weight",
+        "shape": [
+          512,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer2.0.downsample.1.running_mean": {
+        "target": "backbone.layer2.0.downsample.1.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.downsample.1.running_var": {
+        "target": "backbone.layer2.0.downsample.1.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.downsample.1.weight": {
+        "target": "backbone.layer2.0.downsample.1.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.0.downsample.1.bias": {
+        "target": "backbone.layer2.0.downsample.1.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.1.conv1.weight": {
+        "target": "backbone.layer2.1.conv1.weight",
+        "shape": [
+          128,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer2.1.bn1.running_mean": {
+        "target": "backbone.layer2.1.bn1.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn1.running_var": {
+        "target": "backbone.layer2.1.bn1.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn1.weight": {
+        "target": "backbone.layer2.1.bn1.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn1.bias": {
+        "target": "backbone.layer2.1.bn1.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.conv2.weight": {
+        "target": "backbone.layer2.1.conv2.weight",
+        "shape": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "layer2.1.bn2.running_mean": {
+        "target": "backbone.layer2.1.bn2.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn2.running_var": {
+        "target": "backbone.layer2.1.bn2.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn2.weight": {
+        "target": "backbone.layer2.1.bn2.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.bn2.bias": {
+        "target": "backbone.layer2.1.bn2.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.1.conv3.weight": {
+        "target": "backbone.layer2.1.conv3.weight",
+        "shape": [
+          512,
+          128,
+          1,
+          1
+        ]
+      },
+      "layer2.1.bn3.running_mean": {
+        "target": "backbone.layer2.1.bn3.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.1.bn3.running_var": {
+        "target": "backbone.layer2.1.bn3.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.1.bn3.weight": {
+        "target": "backbone.layer2.1.bn3.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.1.bn3.bias": {
+        "target": "backbone.layer2.1.bn3.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.2.conv1.weight": {
+        "target": "backbone.layer2.2.conv1.weight",
+        "shape": [
+          128,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer2.2.bn1.running_mean": {
+        "target": "backbone.layer2.2.bn1.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn1.running_var": {
+        "target": "backbone.layer2.2.bn1.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn1.weight": {
+        "target": "backbone.layer2.2.bn1.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn1.bias": {
+        "target": "backbone.layer2.2.bn1.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.conv2.weight": {
+        "target": "backbone.layer2.2.conv2.weight",
+        "shape": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "layer2.2.bn2.running_mean": {
+        "target": "backbone.layer2.2.bn2.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn2.running_var": {
+        "target": "backbone.layer2.2.bn2.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn2.weight": {
+        "target": "backbone.layer2.2.bn2.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.bn2.bias": {
+        "target": "backbone.layer2.2.bn2.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.2.conv3.weight": {
+        "target": "backbone.layer2.2.conv3.weight",
+        "shape": [
+          512,
+          128,
+          1,
+          1
+        ]
+      },
+      "layer2.2.bn3.running_mean": {
+        "target": "backbone.layer2.2.bn3.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.2.bn3.running_var": {
+        "target": "backbone.layer2.2.bn3.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.2.bn3.weight": {
+        "target": "backbone.layer2.2.bn3.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.2.bn3.bias": {
+        "target": "backbone.layer2.2.bn3.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.3.conv1.weight": {
+        "target": "backbone.layer2.3.conv1.weight",
+        "shape": [
+          128,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer2.3.bn1.running_mean": {
+        "target": "backbone.layer2.3.bn1.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn1.running_var": {
+        "target": "backbone.layer2.3.bn1.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn1.weight": {
+        "target": "backbone.layer2.3.bn1.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn1.bias": {
+        "target": "backbone.layer2.3.bn1.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.conv2.weight": {
+        "target": "backbone.layer2.3.conv2.weight",
+        "shape": [
+          128,
+          128,
+          3,
+          3
+        ]
+      },
+      "layer2.3.bn2.running_mean": {
+        "target": "backbone.layer2.3.bn2.running_mean",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn2.running_var": {
+        "target": "backbone.layer2.3.bn2.running_var",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn2.weight": {
+        "target": "backbone.layer2.3.bn2.weight",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.bn2.bias": {
+        "target": "backbone.layer2.3.bn2.bias",
+        "shape": [
+          128
+        ]
+      },
+      "layer2.3.conv3.weight": {
+        "target": "backbone.layer2.3.conv3.weight",
+        "shape": [
+          512,
+          128,
+          1,
+          1
+        ]
+      },
+      "layer2.3.bn3.running_mean": {
+        "target": "backbone.layer2.3.bn3.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.3.bn3.running_var": {
+        "target": "backbone.layer2.3.bn3.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.3.bn3.weight": {
+        "target": "backbone.layer2.3.bn3.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer2.3.bn3.bias": {
+        "target": "backbone.layer2.3.bn3.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer3.0.conv1.weight": {
+        "target": "backbone.layer3.0.conv1.weight",
+        "shape": [
+          256,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer3.0.bn1.running_mean": {
+        "target": "backbone.layer3.0.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn1.running_var": {
+        "target": "backbone.layer3.0.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn1.weight": {
+        "target": "backbone.layer3.0.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn1.bias": {
+        "target": "backbone.layer3.0.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.conv2.weight": {
+        "target": "backbone.layer3.0.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.0.bn2.running_mean": {
+        "target": "backbone.layer3.0.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn2.running_var": {
+        "target": "backbone.layer3.0.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn2.weight": {
+        "target": "backbone.layer3.0.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.bn2.bias": {
+        "target": "backbone.layer3.0.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.0.conv3.weight": {
+        "target": "backbone.layer3.0.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.0.bn3.running_mean": {
+        "target": "backbone.layer3.0.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.bn3.running_var": {
+        "target": "backbone.layer3.0.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.bn3.weight": {
+        "target": "backbone.layer3.0.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.bn3.bias": {
+        "target": "backbone.layer3.0.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.downsample.0.weight": {
+        "target": "backbone.layer3.0.downsample.0.weight",
+        "shape": [
+          1024,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer3.0.downsample.1.running_mean": {
+        "target": "backbone.layer3.0.downsample.1.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.downsample.1.running_var": {
+        "target": "backbone.layer3.0.downsample.1.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.downsample.1.weight": {
+        "target": "backbone.layer3.0.downsample.1.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.0.downsample.1.bias": {
+        "target": "backbone.layer3.0.downsample.1.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.1.conv1.weight": {
+        "target": "backbone.layer3.1.conv1.weight",
+        "shape": [
+          256,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer3.1.bn1.running_mean": {
+        "target": "backbone.layer3.1.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn1.running_var": {
+        "target": "backbone.layer3.1.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn1.weight": {
+        "target": "backbone.layer3.1.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn1.bias": {
+        "target": "backbone.layer3.1.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.conv2.weight": {
+        "target": "backbone.layer3.1.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.1.bn2.running_mean": {
+        "target": "backbone.layer3.1.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn2.running_var": {
+        "target": "backbone.layer3.1.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn2.weight": {
+        "target": "backbone.layer3.1.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.bn2.bias": {
+        "target": "backbone.layer3.1.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.1.conv3.weight": {
+        "target": "backbone.layer3.1.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.1.bn3.running_mean": {
+        "target": "backbone.layer3.1.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.1.bn3.running_var": {
+        "target": "backbone.layer3.1.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.1.bn3.weight": {
+        "target": "backbone.layer3.1.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.1.bn3.bias": {
+        "target": "backbone.layer3.1.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.2.conv1.weight": {
+        "target": "backbone.layer3.2.conv1.weight",
+        "shape": [
+          256,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer3.2.bn1.running_mean": {
+        "target": "backbone.layer3.2.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn1.running_var": {
+        "target": "backbone.layer3.2.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn1.weight": {
+        "target": "backbone.layer3.2.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn1.bias": {
+        "target": "backbone.layer3.2.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.conv2.weight": {
+        "target": "backbone.layer3.2.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.2.bn2.running_mean": {
+        "target": "backbone.layer3.2.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn2.running_var": {
+        "target": "backbone.layer3.2.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn2.weight": {
+        "target": "backbone.layer3.2.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.bn2.bias": {
+        "target": "backbone.layer3.2.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.2.conv3.weight": {
+        "target": "backbone.layer3.2.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.2.bn3.running_mean": {
+        "target": "backbone.layer3.2.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.2.bn3.running_var": {
+        "target": "backbone.layer3.2.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.2.bn3.weight": {
+        "target": "backbone.layer3.2.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.2.bn3.bias": {
+        "target": "backbone.layer3.2.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.3.conv1.weight": {
+        "target": "backbone.layer3.3.conv1.weight",
+        "shape": [
+          256,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer3.3.bn1.running_mean": {
+        "target": "backbone.layer3.3.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn1.running_var": {
+        "target": "backbone.layer3.3.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn1.weight": {
+        "target": "backbone.layer3.3.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn1.bias": {
+        "target": "backbone.layer3.3.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.conv2.weight": {
+        "target": "backbone.layer3.3.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.3.bn2.running_mean": {
+        "target": "backbone.layer3.3.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn2.running_var": {
+        "target": "backbone.layer3.3.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn2.weight": {
+        "target": "backbone.layer3.3.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.bn2.bias": {
+        "target": "backbone.layer3.3.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.3.conv3.weight": {
+        "target": "backbone.layer3.3.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.3.bn3.running_mean": {
+        "target": "backbone.layer3.3.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.3.bn3.running_var": {
+        "target": "backbone.layer3.3.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.3.bn3.weight": {
+        "target": "backbone.layer3.3.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.3.bn3.bias": {
+        "target": "backbone.layer3.3.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.4.conv1.weight": {
+        "target": "backbone.layer3.4.conv1.weight",
+        "shape": [
+          256,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer3.4.bn1.running_mean": {
+        "target": "backbone.layer3.4.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn1.running_var": {
+        "target": "backbone.layer3.4.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn1.weight": {
+        "target": "backbone.layer3.4.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn1.bias": {
+        "target": "backbone.layer3.4.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.conv2.weight": {
+        "target": "backbone.layer3.4.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.4.bn2.running_mean": {
+        "target": "backbone.layer3.4.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn2.running_var": {
+        "target": "backbone.layer3.4.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn2.weight": {
+        "target": "backbone.layer3.4.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.bn2.bias": {
+        "target": "backbone.layer3.4.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.4.conv3.weight": {
+        "target": "backbone.layer3.4.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.4.bn3.running_mean": {
+        "target": "backbone.layer3.4.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.4.bn3.running_var": {
+        "target": "backbone.layer3.4.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.4.bn3.weight": {
+        "target": "backbone.layer3.4.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.4.bn3.bias": {
+        "target": "backbone.layer3.4.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.5.conv1.weight": {
+        "target": "backbone.layer3.5.conv1.weight",
+        "shape": [
+          256,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer3.5.bn1.running_mean": {
+        "target": "backbone.layer3.5.bn1.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn1.running_var": {
+        "target": "backbone.layer3.5.bn1.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn1.weight": {
+        "target": "backbone.layer3.5.bn1.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn1.bias": {
+        "target": "backbone.layer3.5.bn1.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.conv2.weight": {
+        "target": "backbone.layer3.5.conv2.weight",
+        "shape": [
+          256,
+          256,
+          3,
+          3
+        ]
+      },
+      "layer3.5.bn2.running_mean": {
+        "target": "backbone.layer3.5.bn2.running_mean",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn2.running_var": {
+        "target": "backbone.layer3.5.bn2.running_var",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn2.weight": {
+        "target": "backbone.layer3.5.bn2.weight",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.bn2.bias": {
+        "target": "backbone.layer3.5.bn2.bias",
+        "shape": [
+          256
+        ]
+      },
+      "layer3.5.conv3.weight": {
+        "target": "backbone.layer3.5.conv3.weight",
+        "shape": [
+          1024,
+          256,
+          1,
+          1
+        ]
+      },
+      "layer3.5.bn3.running_mean": {
+        "target": "backbone.layer3.5.bn3.running_mean",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.5.bn3.running_var": {
+        "target": "backbone.layer3.5.bn3.running_var",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.5.bn3.weight": {
+        "target": "backbone.layer3.5.bn3.weight",
+        "shape": [
+          1024
+        ]
+      },
+      "layer3.5.bn3.bias": {
+        "target": "backbone.layer3.5.bn3.bias",
+        "shape": [
+          1024
+        ]
+      },
+      "layer4.0.conv1.weight": {
+        "target": "backbone.layer4.0.conv1.weight",
+        "shape": [
+          512,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer4.0.bn1.running_mean": {
+        "target": "backbone.layer4.0.bn1.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn1.running_var": {
+        "target": "backbone.layer4.0.bn1.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn1.weight": {
+        "target": "backbone.layer4.0.bn1.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn1.bias": {
+        "target": "backbone.layer4.0.bn1.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.conv2.weight": {
+        "target": "backbone.layer4.0.conv2.weight",
+        "shape": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "layer4.0.bn2.running_mean": {
+        "target": "backbone.layer4.0.bn2.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn2.running_var": {
+        "target": "backbone.layer4.0.bn2.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn2.weight": {
+        "target": "backbone.layer4.0.bn2.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.bn2.bias": {
+        "target": "backbone.layer4.0.bn2.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.0.conv3.weight": {
+        "target": "backbone.layer4.0.conv3.weight",
+        "shape": [
+          2048,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer4.0.bn3.running_mean": {
+        "target": "backbone.layer4.0.bn3.running_mean",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.bn3.running_var": {
+        "target": "backbone.layer4.0.bn3.running_var",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.bn3.weight": {
+        "target": "backbone.layer4.0.bn3.weight",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.bn3.bias": {
+        "target": "backbone.layer4.0.bn3.bias",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.downsample.0.weight": {
+        "target": "backbone.layer4.0.downsample.0.weight",
+        "shape": [
+          2048,
+          1024,
+          1,
+          1
+        ]
+      },
+      "layer4.0.downsample.1.running_mean": {
+        "target": "backbone.layer4.0.downsample.1.running_mean",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.downsample.1.running_var": {
+        "target": "backbone.layer4.0.downsample.1.running_var",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.downsample.1.weight": {
+        "target": "backbone.layer4.0.downsample.1.weight",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.0.downsample.1.bias": {
+        "target": "backbone.layer4.0.downsample.1.bias",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.1.conv1.weight": {
+        "target": "backbone.layer4.1.conv1.weight",
+        "shape": [
+          512,
+          2048,
+          1,
+          1
+        ]
+      },
+      "layer4.1.bn1.running_mean": {
+        "target": "backbone.layer4.1.bn1.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn1.running_var": {
+        "target": "backbone.layer4.1.bn1.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn1.weight": {
+        "target": "backbone.layer4.1.bn1.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn1.bias": {
+        "target": "backbone.layer4.1.bn1.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.conv2.weight": {
+        "target": "backbone.layer4.1.conv2.weight",
+        "shape": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "layer4.1.bn2.running_mean": {
+        "target": "backbone.layer4.1.bn2.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn2.running_var": {
+        "target": "backbone.layer4.1.bn2.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn2.weight": {
+        "target": "backbone.layer4.1.bn2.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.bn2.bias": {
+        "target": "backbone.layer4.1.bn2.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.1.conv3.weight": {
+        "target": "backbone.layer4.1.conv3.weight",
+        "shape": [
+          2048,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer4.1.bn3.running_mean": {
+        "target": "backbone.layer4.1.bn3.running_mean",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.1.bn3.running_var": {
+        "target": "backbone.layer4.1.bn3.running_var",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.1.bn3.weight": {
+        "target": "backbone.layer4.1.bn3.weight",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.1.bn3.bias": {
+        "target": "backbone.layer4.1.bn3.bias",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.2.conv1.weight": {
+        "target": "backbone.layer4.2.conv1.weight",
+        "shape": [
+          512,
+          2048,
+          1,
+          1
+        ]
+      },
+      "layer4.2.bn1.running_mean": {
+        "target": "backbone.layer4.2.bn1.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn1.running_var": {
+        "target": "backbone.layer4.2.bn1.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn1.weight": {
+        "target": "backbone.layer4.2.bn1.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn1.bias": {
+        "target": "backbone.layer4.2.bn1.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.conv2.weight": {
+        "target": "backbone.layer4.2.conv2.weight",
+        "shape": [
+          512,
+          512,
+          3,
+          3
+        ]
+      },
+      "layer4.2.bn2.running_mean": {
+        "target": "backbone.layer4.2.bn2.running_mean",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn2.running_var": {
+        "target": "backbone.layer4.2.bn2.running_var",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn2.weight": {
+        "target": "backbone.layer4.2.bn2.weight",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.bn2.bias": {
+        "target": "backbone.layer4.2.bn2.bias",
+        "shape": [
+          512
+        ]
+      },
+      "layer4.2.conv3.weight": {
+        "target": "backbone.layer4.2.conv3.weight",
+        "shape": [
+          2048,
+          512,
+          1,
+          1
+        ]
+      },
+      "layer4.2.bn3.running_mean": {
+        "target": "backbone.layer4.2.bn3.running_mean",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.2.bn3.running_var": {
+        "target": "backbone.layer4.2.bn3.running_var",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.2.bn3.weight": {
+        "target": "backbone.layer4.2.bn3.weight",
+        "shape": [
+          2048
+        ]
+      },
+      "layer4.2.bn3.bias": {
+        "target": "backbone.layer4.2.bn3.bias",
+        "shape": [
+          2048
+        ]
+      }
+    },
+    "skipped": {
+      "fc.weight": "Classification-only stage4/head or unused final stage3 lower-resolution fusion",
+      "fc.bias": "Classification-only stage4/head or unused final stage3 lower-resolution fusion"
+    },
+    "legacy_bn_counters": {
+      "bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.0.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.0.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.0.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.0.downsample.1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.1.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.1.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.1.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.2.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.2.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer1.2.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.0.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.0.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.0.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.0.downsample.1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.1.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.1.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.1.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.2.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.2.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.2.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.3.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.3.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer2.3.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.0.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.0.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.0.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.0.downsample.1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.1.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.1.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.1.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.2.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.2.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.2.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.3.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.3.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.3.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.4.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.4.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.4.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.5.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.5.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer3.5.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.0.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.0.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.0.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.0.downsample.1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.1.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.1.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.1.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.2.bn1.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.2.bn2.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded",
+      "layer4.2.bn3.num_batches_tracked": "fresh zero counter; learned weights/running mean/variance all loaded"
+    },
+    "new_pose_state": [
+      "head.deconv_layers.0.weight",
+      "head.deconv_layers.1.weight",
+      "head.deconv_layers.1.bias",
+      "head.deconv_layers.1.running_mean",
+      "head.deconv_layers.1.running_var",
+      "head.deconv_layers.1.num_batches_tracked",
+      "head.deconv_layers.3.weight",
+      "head.deconv_layers.4.weight",
+      "head.deconv_layers.4.bias",
+      "head.deconv_layers.4.running_mean",
+      "head.deconv_layers.4.running_var",
+      "head.deconv_layers.4.num_batches_tracked",
+      "head.deconv_layers.6.weight",
+      "head.deconv_layers.7.weight",
+      "head.deconv_layers.7.bias",
+      "head.deconv_layers.7.running_mean",
+      "head.deconv_layers.7.running_var",
+      "head.deconv_layers.7.num_batches_tracked",
+      "head.final_layer.weight",
+      "head.final_layer.bias"
+    ]
+  },
+  "selection": "best validation GT-bbox OKS AP; not independent test",
+  "early_stopping_policy": {
+    "enabled": true,
+    "patience": 8,
+    "min_delta": 0.001,
+    "min_epochs": 15
+  },
+  "log_every_batches": 50
+}
