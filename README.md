@@ -1,6 +1,6 @@
 # Human Pose Estimation
 
-So sánh **SimpleBaseline ResNet-50 (CNN), ViTPose-B (Transformer) và TokenPose-B (hybrid)** trên subset COCO 2017 cố định. Mã mô hình, train, evaluation, benchmark và hiển thị ảnh nằm trong một [notebook v4](notebooks/Human_Pose_Estimation_Comparison_v4.ipynb).
+So sánh **SimpleBaseline ResNet-50 (CNN), ViTPose-B (Transformer) và TokenPose-B (hybrid)** trên subset COCO 2017 cố định. Mã so sánh và kết quả đã công bố nằm trong [notebook v4](notebooks/Human_Pose_Estimation_Comparison_v4.ipynb). Có thêm [notebook TokenPose-B riêng](notebooks/TokenPose_B.ipynb) để khởi chạy lại sau sửa lỗi optimizer.
 
 **Hai model đã có kết quả hợp lệ: SimpleBaseline và ViTPose-B.** TokenPose được giữ trong mã và log để chẩn đoán lượt train thất bại; không coi đó là kết quả so sánh hợp lệ.
 
@@ -64,7 +64,11 @@ Các cờ train, smoke, tiny-overfit, evaluation, benchmark, download và previe
 3. Đo tốc độ: bật `RUN_BENCHMARK=True` trước Part 12. Chỉ xem ảnh nhanh: bật `RUN_IMAGE_PREVIEW=True` trước Part 13.
 4. Train mới: tải backbone, dùng RUN_ID mới, chọn model rồi chủ động bật train. Với TokenPose cần chẩn đoán/sửa trước khi chạy dài; lịch LR gốc có milestone ngoài budget 50 epoch, được notebook cảnh báo.
 
-Training run đã lưu: `20261126T155428_968133Z`. Evaluation/benchmark run đã lưu: `20261128T042800_762602Z`. SimpleBaseline hoàn thành 50 epoch; ViTPose early stopping ở epoch 39. TokenPose bị interrupt sau khi phát hiện backbone collapse: đặc trưng gần 0 và dự đoán không thay đổi theo ảnh. Nguyên nhân tối ưu hóa ban đầu chưa được xác định; không công bố failed weights như checkpoint sử dụng được.
+Training run đã lưu: `20261126T155428_968133Z`. Evaluation/benchmark run đã lưu: `20261128T042800_762602Z`. SimpleBaseline hoàn thành 50 epoch; ViTPose early stopping ở epoch 39. TokenPose bị interrupt sau khi phát hiện backbone collapse: đặc trưng gần 0 và dự đoán không thay đổi theo ảnh. Đã xác nhận khác biệt optimizer: v4 truyền weight decay 1e-4 vào Adam, trong khi mã tác giả dùng Adam không weight decay. Notebook TokenPose-B riêng sửa về 0, thêm guard backbone và schema/output riêng; chưa chạy thử model hoặc train bản sửa theo yêu cầu người dùng. Không công bố failed weights như checkpoint sử dụng được.
+
+## Chạy riêng TokenPose-B sau sửa lỗi
+
+Mở [TokenPose_B.ipynb](notebooks/TokenPose_B.ipynb), dùng HRNet pretrained đã có và đặt `RUN_TRAINING=True` khi sẵn sàng. Lượt này khởi tạo mới, không resume checkpoint v4 đã collapse; không train hai model kia. Output ở `results/tokenpose_b_fixed/<RUN_ID>/` và `checkpoints/tokenpose_b_fixed/<RUN_ID>/`. Chi tiết: [TOKENPOSE_FIX.md](docs/TOKENPOSE_FIX.md).
 
 ## Cấu trúc repo
 

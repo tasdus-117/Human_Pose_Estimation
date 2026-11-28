@@ -9,3 +9,5 @@ Excluded: .venv, raw COCO/full dataset, v1–v3 notebooks/checkpoints, duplicate
 The published notebook copy uses a portable root, two valid models by default, explicit inference paths and expensive execution flags off. Preview output is retained at publication resolution. Model/training algorithms and recorded experiment metrics are unchanged. The original working folder is untouched.
 
 Training run: 20261126T155428_968133Z. Evaluation/benchmark run: 20261128T042800_762602Z. No independent held-out test was performed.
+
+Added standalone TokenPose_B.ipynb with corrected effective Adam recipe and backbone guards. Prepared as code only: no model execution/training was performed for this correction. It writes to separate tokenpose_b_fixed directories and rejects old v4 checkpoint schemas.
