@@ -66,6 +66,10 @@ Các cờ train, smoke, tiny-overfit, evaluation, benchmark, download và previe
 
 Training run đã lưu: `20261126T155428_968133Z`. Evaluation/benchmark run đã lưu: `20261128T042800_762602Z`. SimpleBaseline hoàn thành 50 epoch; ViTPose early stopping ở epoch 39. TokenPose bị interrupt sau khi phát hiện backbone collapse: đặc trưng gần 0 và dự đoán không thay đổi theo ảnh. Đã xác nhận khác biệt optimizer: v4 truyền weight decay 1e-4 vào Adam, trong khi mã tác giả dùng Adam không weight decay. Notebook TokenPose-B riêng sửa về 0, thêm guard backbone và schema/output riêng; chưa chạy thử model hoặc train bản sửa theo yêu cầu người dùng. Không công bố failed weights như checkpoint sử dụng được.
 
+## TokenPose-B v2 — code tối ưu tốc độ
+
+Có thêm [TokenPose_B_v2.ipynb](notebooks/TokenPose_B_v2.ipynb): 4 worker train / 2 worker validation, prefetch + persistent workers, microbatch 16 × accumulation 2 và SDPA. Cần giữ thư mục `pose_data/` khi chép notebook sang máy khác. [Hướng dẫn v2](docs/TOKENPOSE_V2.md) giải thích cấu hình, checkpoint riêng và cách kiểm tra. Bản này chỉ được chuẩn bị code/kiểm tra tĩnh; chưa chạy model hoặc đo mức tăng tốc.
+
 ## Chạy riêng TokenPose-B sau sửa lỗi
 
 Mở [TokenPose_B.ipynb](notebooks/TokenPose_B.ipynb), dùng HRNet pretrained đã có và đặt `RUN_TRAINING=True` khi sẵn sàng. Lượt này khởi tạo mới, không resume checkpoint v4 đã collapse; không train hai model kia. Output ở `results/tokenpose_b_fixed/<RUN_ID>/` và `checkpoints/tokenpose_b_fixed/<RUN_ID>/`. Chi tiết: [TOKENPOSE_FIX.md](docs/TOKENPOSE_FIX.md).

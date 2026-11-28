@@ -16,3 +16,5 @@ data/train2017/
 data/val2017/
 data/annotations/
 results/v4/_verification/
+
+results/**/_verification/
