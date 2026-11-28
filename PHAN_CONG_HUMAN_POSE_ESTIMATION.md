@@ -4,9 +4,9 @@ Nguồn chưa cung cấp tên thành viên; giữ ký hiệu TV1–TV3, không g
 
 | Thành viên | Phần phụ trách | Sản phẩm bàn giao |
 |---|---|---|
-| TV1 | Part 4: SimpleBaseline ResNet-50, CNN | Backbone ImageNet; decoder deconv; training, checkpoint, hai chế độ evaluation |
-| TV2 | Part 5: ViTPose-B, Transformer | Backbone MAE; pose head; mapping/position embedding; training, checkpoint, evaluation |
-| TV3 | Part 6: TokenPose-B, hybrid | HRNet-W32 đến stage3 + transformer/keypoint tokens; chẩn đoán lượt train thất bại |
+| Nguyễn Chí Hoàng Tú | Part 4: SimpleBaseline ResNet-50, CNN | Backbone ImageNet; decoder deconv; training, checkpoint, hai chế độ evaluation |
+| Nguyễn Quang Minh | Part 5: ViTPose-B, Transformer | Backbone MAE; pose head; mapping/position embedding; training, checkpoint, evaluation |
+| Trần Xuân Việt | Part 6: TokenPose-B, hybrid | HRNet-W32 đến stage3 + transformer/keypoint tokens; chẩn đoán lượt train thất bại |
 | Cả nhóm | Part 0–3, 7–13 | Manifest/dataset, loss/decoder, audit, training loop, GT/YOLO evaluation, benchmark, hình và báo cáo |
 
 Mỗi thành viên ghi nguồn/commit/hash, augmentation, optimizer, learning rate/scheduler, effective batch, AMP, budget và số epoch thật. Khởi tạo bằng backbone ImageNet/MAE; phân biệt với pose checkpoint đã train.
