@@ -40,5 +40,23 @@
     "url": "https://download.openmmlab.com/mmpose/pretrain_models/hrnet_w32-36af842e.pth",
     "size": 132594821,
     "sha256": "d6c378d1ce08a1d53da1abff673258b6df16d69883cdc3828df04377f76100d3"
+  },
+  {
+    "group": "trained",
+    "name": "tokenpose_b",
+    "path": "checkpoints/tokenpose_b_fast_v2/20261128T061240_842601Z/tokenpose_b/best.pth",
+    "url": "https://github.com/tasdus-117/Human_Pose_Estimation/releases/download/tokenpose-v2-results/tokenpose_b_best_v2.pth",
+    "asset": "tokenpose_b_best_v2.pth",
+    "size": 162983939,
+    "sha256": "01b6ebd97eca03b4f2e257cc6710ace21b809978ae481420ef6957082ce54cb7"
+  },
+  {
+    "group": "resume",
+    "name": "tokenpose_b",
+    "path": "checkpoints/tokenpose_b_fast_v2/20261128T061240_842601Z/tokenpose_b/last.pth",
+    "url": "https://github.com/tasdus-117/Human_Pose_Estimation/releases/download/tokenpose-v2-results/tokenpose_b_last_v2.pth",
+    "asset": "tokenpose_b_last_v2.pth",
+    "size": 162984131,
+    "sha256": "a005ebe9c28fb85733bcf8ccfea0afeaaa1236b008c702930c9229c14997a944"
   }
 ]

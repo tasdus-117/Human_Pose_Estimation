@@ -1,0 +1,2 @@
+model,status,backbone_pretrain,epochs_budget,microbatch,effective_batch,optimizer,lr,AP,AP50,AP75,AP_medium,AP_large,AR,AR50,AR75,AR_medium,AR_large,trained_epoch
+tokenpose_b,evaluated,HRNet-W32 ImageNet classification; filename prefix 36af842e is MD5,50,16,32,Adam,0.001,0.616622640858268,0.8199878275676358,0.7053662865159932,0.5775245523461505,0.6868817986246896,0.6579502518891688,0.8381612090680101,0.735831234256927,0.6093143949740507,0.727536231884058,49

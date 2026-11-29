@@ -1,0 +1,60 @@
+{
+  "parameters": 13465216,
+  "learned_parameters": 13465216,
+  "shapes": {
+    "layer1": [
+      1,
+      256,
+      64,
+      48
+    ],
+    "stage2": [
+      [
+        1,
+        32,
+        64,
+        48
+      ],
+      [
+        1,
+        64,
+        32,
+        24
+      ]
+    ],
+    "stage3": [
+      [
+        1,
+        32,
+        64,
+        48
+      ]
+    ],
+    "backbone_output": [
+      1,
+      32,
+      64,
+      48
+    ]
+  },
+  "output": [
+    1,
+    17,
+    64,
+    48
+  ],
+  "source": {
+    "repository": "https://github.com/leeyegy/TokenPose",
+    "commit": "ac939fa02289bfb23b73321213fd49d1cd292476",
+    "paper": "https://arxiv.org/abs/2104.03516",
+    "config": "experiments/coco/tokenpose/tokenpose_b_256_192_patch43_dim192_depth12_heads8.yaml",
+    "implementation": [
+      "lib/models/hr_base.py",
+      "lib/models/tokenpose_base.py",
+      "lib/models/pose_tokenpose_b.py"
+    ],
+    "variant": "HRNet-W32 stage3 final single-resolution fusion; H4 W3; dim192 depth12 heads8 ratio3 sine-full",
+    "pretrain": "HRNet-W32 ImageNet classification; filename prefix 36af842e is MD5",
+    "url": "https://github.com/HRNet/HRNet-Image-Classification"
+  }
+}

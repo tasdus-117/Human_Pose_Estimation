@@ -1,0 +1,16 @@
+{
+  "coordinates": {
+    "tokenpose_b": "affine/inverse, LR permutation, visibility, out-of-crop and target/decode passed"
+  },
+  "accumulation": {
+    "samples": 11,
+    "microbatch": 3,
+    "accumulation": 3,
+    "group_samples": [
+      9,
+      2
+    ],
+    "equivalent": true,
+    "actual_train_epoch": true
+  }
+}

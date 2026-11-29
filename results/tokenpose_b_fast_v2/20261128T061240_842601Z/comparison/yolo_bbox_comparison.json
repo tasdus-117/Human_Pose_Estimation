@@ -1,0 +1,23 @@
+[
+  {
+    "model": "tokenpose_b",
+    "status": "evaluated",
+    "backbone_pretrain": "HRNet-W32 ImageNet classification; filename prefix 36af842e is MD5",
+    "epochs_budget": 50,
+    "microbatch": 16,
+    "effective_batch": 32,
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "AP": 0.616622640858268,
+    "AP50": 0.8199878275676358,
+    "AP75": 0.7053662865159932,
+    "AP_medium": 0.5775245523461505,
+    "AP_large": 0.6868817986246896,
+    "AR": 0.6579502518891688,
+    "AR50": 0.8381612090680101,
+    "AR75": 0.735831234256927,
+    "AR_medium": 0.6093143949740507,
+    "AR_large": 0.727536231884058,
+    "trained_epoch": 49
+  }
+]

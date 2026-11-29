@@ -5,3 +5,5 @@
 *.png binary
 *.jpg binary
 *.pt binary
+# Serialized detector caches retain exact bytes for provenance SHA-256.
+results/**/comparison/yolo_boxes.json binary

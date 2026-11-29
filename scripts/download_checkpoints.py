@@ -1,4 +1,4 @@
-"""Restore published v4 checkpoints, verifying the original SHA-256 checksums."""
+"""Restore published checkpoints, verifying the original SHA-256 checksums."""
 import argparse
 import hashlib
 import json
@@ -45,11 +45,12 @@ def download(asset, root=ROOT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--group', choices=['trained', 'backbone', 'all'], default='trained')
+    parser.add_argument('--group', choices=['trained', 'resume', 'backbone', 'all'], default='trained')
+    parser.add_argument('--model', choices=['simplebaseline_resnet50', 'vitpose_b', 'tokenpose_b'])
     args = parser.parse_args()
     assets = json.loads((ROOT / 'checkpoints/assets.json').read_text(encoding='utf-8'))
     for asset in assets:
-        if args.group == 'all' or asset['group'] == args.group:
+        if (args.group == 'all' or asset['group'] == args.group) and (args.model is None or asset['name'] == args.model):
             download(asset)
 
 

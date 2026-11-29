@@ -37,3 +37,7 @@ V2 writes to results/tokenpose_b_fast_v2/ and checkpoints/tokenpose_b_fast_v2/, 
 Static syntax/structure checks only were performed for this handoff. No model, smoke, training or performance test was run at the user's request; no speedup is claimed. Optional CPU regression checks are provided in tests/test_tokenpose_v2.py. Run `python -m unittest discover -s tests -p test_tokenpose_v2.py -v` when you choose; it checks attention outputs/gradients, sampler coverage and dataset pickling/deterministic augmentation, not real Windows worker execution or full training throughput.
 
 Sources: [PyTorch DataLoader and Windows spawn](https://docs.pytorch.org/docs/2.14/data.html#platform-specific-behaviors), [SDPA](https://docs.pytorch.org/docs/2.14/generated/torch.nn.functional.scaled_dot_product_attention.html).
+
+## Completed run
+
+The initial code handoff above was static-only. The user subsequently completed 50 epochs and full evaluation/benchmark for run 20261128T061240_842601Z. Best epoch 49 achieves 67.30 GT-bbox AP and 61.66 YOLO-bbox AP. See [completed results](TOKENPOSE_V2_RESULTS.md). Best and last checkpoints are available in the tokenpose-v2-results GitHub Release. Publication only inspected saved artifacts; it did not rerun training or model inference.

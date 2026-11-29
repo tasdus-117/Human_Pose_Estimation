@@ -1,0 +1,54 @@
+{
+  "seed": 117,
+  "train_loss": 0.05801618471741676,
+  "val_loss": 0.030772780999541283,
+  "updates": 2,
+  "stats": {
+    "samples": 4,
+    "successful_updates": 2,
+    "amp_overflows": 0
+  },
+  "changed": {
+    "backbone.conv1.weight": true,
+    "transformer.keypoint_token": true,
+    "head.mlp_head.1.weight": true
+  },
+  "validation_batches": 1,
+  "metrics": {
+    "metrics": {
+      "AP": 0.0,
+      "AP50": 0.0,
+      "AP75": 0.0,
+      "AP_medium": 0.0,
+      "AP_large": 0.0,
+      "AR": 0.0,
+      "AR50": 0.0,
+      "AR75": 0.0,
+      "AR_medium": 0.0,
+      "AR_large": 0.0
+    },
+    "scale": "0..1; null = not applicable (COCOeval -1)",
+    "maxDets": [
+      20
+    ],
+    "imgIds": [
+      139,
+      785
+    ],
+    "protocol": {
+      "flip_test": false,
+      "oks_nms": 0.9,
+      "score": "bbox_score * mean(heatmap maxima > 0.2), else 0"
+    },
+    "scope": "fixture, one validation batch, NOT experiment"
+  },
+  "resume": {
+    "strict_roundtrip": true,
+    "optimizer_scheduler_scaler_restored": true,
+    "rng_restored": true,
+    "epoch_boundary_resume": true,
+    "global_step": 2,
+    "v2_and_fixture_rejected": true
+  },
+  "fixture": true
+}
