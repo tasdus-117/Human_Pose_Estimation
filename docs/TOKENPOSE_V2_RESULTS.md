@@ -19,7 +19,9 @@ Scores use the 0–100 display scale; raw metrics JSON uses 0–1. Evaluation co
 
 ![Learning curves](../results/tokenpose_b_fast_v2/20261128T061240_842601Z/tokenpose_b/learning_curves.png)
 
-![Source / ground truth / TokenPose prediction](../results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png)
+Columns: original image → COCO ground truth → TokenPose-B v2. The top row uses GT boxes; the bottom row uses YOLO boxes. Cyan rectangles show input boxes; the ground-truth column always shows GT boxes. Click the image to view it at full size.
+
+[![TokenPose-B v2 with cyan GT/YOLO input boxes](../results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png?v=bbox)](../results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png)
 
 Three example inputs are in [examples/images/](../examples/images), with original COCO annotations and photo source/license metadata in [examples/annotations.json](../examples/annotations.json). Preview image IDs are 139, 785 and 872; all three panels and their predictions are included in the run's comparison directory. No separate test_img directory was present in the source project.
 
