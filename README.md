@@ -32,13 +32,15 @@ AP trong bảng dùng thang 0–100; JSON lưu thang 0–1. Đây là **validati
 
 Part 13 có sẵn ba ảnh so sánh từ checkpoint thật. Các cột: **ảnh gốc → nhãn COCO → SimpleBaseline → ViTPose-B**. Hàng trên dùng GT bbox, hàng dưới dùng YOLO bbox. Khung màu cyan trên cột model là bbox đầu vào dùng để crop người; cột nhãn COCO luôn hiển thị GT bbox.
 
-![So sánh pose trên ảnh COCO 785](results/v4/20261126T155428_968133Z/comparison/pose_panel_785.png)
+[![SimpleBaseline và ViTPose-B: khung GT/YOLO màu cyan trên ảnh COCO 785](results/v4/20261128T042800_762602Z/comparison/pose_panel_785.png?v=bbox)](results/v4/20261128T042800_762602Z/comparison/pose_panel_785.png)
 
 Có thể xem trực tiếp output notebook và các PNG mà chưa tải weights/dataset. Muốn suy luận lại: chuẩn bị dữ liệu/checkpoint, bật `RUN_IMAGE_PREVIEW=True`, chỉnh `PREVIEW_IMAGE_IDS` rồi chạy Part 13 sau các cell định nghĩa. Preview chỉ xử lý các ảnh chọn, không chạy lại toàn bộ evaluation và không train.
 
 TokenPose v2 có bộ ảnh riêng gồm ảnh gốc, GT và dự đoán trong [kết quả hoàn tất](docs/TOKENPOSE_V2_RESULTS.md). Các ảnh gốc dùng để kiểm tra nằm trong [examples/images/](examples/images), kèm annotation và metadata nguồn/license.
 
-![TokenPose v2 trên ảnh COCO 785](results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png)
+[![TokenPose-B v2: khung GT/YOLO màu cyan trên ảnh COCO 785](results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png?v=bbox)](results/tokenpose_b_fast_v2/20261128T061240_842601Z/comparison/pose_panel_785.png)
+
+Bấm vào ảnh để xem kích thước đầy đủ và nhìn rõ bbox/keypoint.
 
 ## Cài đặt và checkpoint
 
