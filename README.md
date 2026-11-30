@@ -30,7 +30,7 @@ AP trong bảng dùng thang 0–100; JSON lưu thang 0–1. Đây là **validati
 
 ## Xem ảnh kết quả
 
-Part 13 có sẵn ba ảnh so sánh từ checkpoint thật. Các cột: **ảnh gốc → nhãn COCO → SimpleBaseline → ViTPose-B**. Hàng trên dùng GT bbox, hàng dưới dùng YOLO bbox.
+Part 13 có sẵn ba ảnh so sánh từ checkpoint thật. Các cột: **ảnh gốc → nhãn COCO → SimpleBaseline → ViTPose-B**. Hàng trên dùng GT bbox, hàng dưới dùng YOLO bbox. Khung màu cyan trên cột model là bbox đầu vào dùng để crop người; cột nhãn COCO luôn hiển thị GT bbox.
 
 ![So sánh pose trên ảnh COCO 785](results/v4/20261126T155428_968133Z/comparison/pose_panel_785.png)
 
